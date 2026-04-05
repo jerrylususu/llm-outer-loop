@@ -1,0 +1,20 @@
+{
+  "tasks": [
+    {
+      "id": "bootstrap-service",
+      "depends_on": [],
+      "priority": 100,
+      "description": "验证编排器最小链路可以同步任务并成功记录一次执行。",
+      "finish_criteria": "任务被调度执行，并产生一条 done 运行记录。",
+      "done": false
+    },
+    {
+      "id": "review-dashboard",
+      "depends_on": ["bootstrap-service"],
+      "priority": 80,
+      "description": "确认 Web 控制台可以看到任务状态、最近运行和 task.json 内容。",
+      "finish_criteria": "页面可读取任务列表、运行记录和 task.json 内容。",
+      "done": false
+    }
+  ]
+}

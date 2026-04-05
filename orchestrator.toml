@@ -1,0 +1,22 @@
+project_dir = "."
+task_file = "task.json"
+database = "state.db"
+run_artifact_dir = ".orchestrator"
+
+[server]
+host = "127.0.0.1"
+port = 8000
+
+[scheduler]
+poll_interval_sec = 2
+max_concurrency = 1
+recovery_kill_orphans = true
+
+[agent]
+command = ["bash", "-lc", "echo \"demo run: $TASK_ID\"; printf done > \"$TASK_DONE_FILE\""]
+cwd = "."
+timeout_sec = 1800
+done_mode = "file_sentinel"
+
+[agent.env]
+PYTHONUNBUFFERED = "1"

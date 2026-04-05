@@ -1,7 +1,29 @@
 [project]
 name = "260405-llm-outer-loop"
 version = "0.1.0"
-description = "Add your description here"
+description = "单项目 LLM 任务编排器 v0"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "fastapi>=0.116.0",
+    "uvicorn>=0.35.0",
+]
+
+[project.scripts]
+llm-outer-loop = "llm_outer_loop.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=8.4.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_outer_loop"]

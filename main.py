@@ -1,5 +1,4 @@
-def main():
-    print("Hello from 260405-llm-outer-loop!")
+from llm_outer_loop.cli import main
 
 
 if __name__ == "__main__":
