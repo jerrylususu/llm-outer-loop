@@ -1,0 +1,32 @@
+# 复制这份文件后，把下面路径改成你的真实项目路径。
+project_dir = "/abs/path/to/your-project"
+task_file = "/abs/path/to/your-project/task.json"
+database = "/abs/path/to/your-project/.orchestrator/state.db"
+run_artifact_dir = "/abs/path/to/your-project/.orchestrator/runs"
+
+[server]
+host = "127.0.0.1"
+port = 8010
+
+[scheduler]
+poll_interval_sec = 2
+max_concurrency = 1
+recovery_kill_orphans = true
+
+[agent]
+command = [
+  "bash",
+  "-lc",
+  "codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --color never -C \"$PROJECT_DIR\" < \"$TASK_PROMPT_FILE\" && test -f \"$TASK_DONE_FILE\"",
+]
+cwd = "."
+timeout_sec = 1800
+done_mode = "file_sentinel"
+
+[agent.env]
+PYTHONUNBUFFERED = "1"
+
+# 说明：
+# 1. 目标项目建议自己提供 AGENTS.md，告诉 Codex 代码规范、测试命令和交付要求。
+# 2. 目标项目需要有一份 task.json，字段格式见 README。
+# 3. 如果你的 codex CLI 支持 --yolo，也可以把上面的参数替换成你习惯的写法。

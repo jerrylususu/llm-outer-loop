@@ -1,0 +1,26 @@
+project_dir = "/tmp/llm-outer-loop-json-parser-demo"
+task_file = "/tmp/llm-outer-loop-json-parser-demo/task.json"
+database = "/tmp/llm-outer-loop-json-parser-demo/state.db"
+run_artifact_dir = "/tmp/llm-outer-loop-json-parser-demo/.orchestrator"
+
+[server]
+host = "127.0.0.1"
+port = 8011
+
+[scheduler]
+poll_interval_sec = 2
+max_concurrency = 1
+recovery_kill_orphans = true
+
+[agent]
+command = [
+  "bash",
+  "-lc",
+  "codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --color never -C \"$PROJECT_DIR\" < \"$TASK_PROMPT_FILE\" && test -f \"$TASK_DONE_FILE\"",
+]
+cwd = "."
+timeout_sec = 1800
+done_mode = "file_sentinel"
+
+[agent.env]
+PYTHONUNBUFFERED = "1"

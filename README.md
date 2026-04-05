@@ -42,6 +42,50 @@ http://127.0.0.1:8000
 
 仓库自带的 `orchestrator.toml` 使用一个演示命令作为默认 agent，会直接写入完成哨兵文件，便于快速验证整条链路。接入真实 agent 时只需要替换 `[agent].command` 与必要的环境变量。
 
+## 新项目接入示例
+
+如果你想直接把这个编排器接到一个新的项目上，可以从这些示例文件开始：
+
+- [examples/codex-project-template.toml](/home/jerrylu/code/260405-llm-outer-loop/examples/codex-project-template.toml)：可直接复制的通用 Codex 配置模板
+- [examples/codex-json-parser.toml](/home/jerrylu/code/260405-llm-outer-loop/examples/codex-json-parser.toml)：本仓库已经跑通过的演示配置
+- [examples/codex-json-parser-showboat.md](/home/jerrylu/code/260405-llm-outer-loop/examples/codex-json-parser-showboat.md)：完整可执行过程记录
+
+推荐接入步骤：
+
+1. 复制模板配置并改成你自己的路径
+
+```bash
+cp examples/codex-project-template.toml my-project.toml
+```
+
+2. 修改 `project_dir`、`task_file`、`database`、`run_artifact_dir` 和端口
+
+3. 确保目标项目至少有：
+
+- 一份 `task.json`
+- 一份可选但强烈建议提供的 `AGENTS.md`
+- 能被 agent 直接执行的测试或验证命令
+
+4. 启动编排器
+
+```bash
+uv run llm-outer-loop --config my-project.toml
+```
+
+5. 打开页面观察执行状态
+
+```text
+http://127.0.0.1:8010
+```
+
+当前模板里的 Codex 调用使用的是：
+
+```bash
+codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --color never -C "$PROJECT_DIR" < "$TASK_PROMPT_FILE"
+```
+
+如果你的本地 `codex` CLI 提供 `--yolo` 别名，也可以自行替换成等价写法。
+
 ## 默认配置说明
 
 `orchestrator.toml` 支持这些核心字段：
